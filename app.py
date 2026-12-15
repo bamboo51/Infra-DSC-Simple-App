@@ -154,7 +154,7 @@ class App:
         self.listbox.see(tk.END)
         self.refresh()
 
-    # ---------- actions ----------
+    # ======================== Action ========================
     def current(self):
         sel = self.listbox.curselection()
         return self.items[sel[0]] if sel else None
@@ -202,7 +202,7 @@ class App:
             messagebox.showerror("Save failed", str(e))
             return False
 
-    # ---------- view ----------
+    # ======================== View ========================
     def render(self, event=None):
         item = self.current()
         if item is None:
