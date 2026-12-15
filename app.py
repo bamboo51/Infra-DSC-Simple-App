@@ -19,12 +19,16 @@ def stats(mask):
     return {cls: float((mask==cls).mean() * 100) for cls in COLORS}
 
 def open_images():
-    if busy:
-        return
     paths = filedialog.askopenfilenames(filetypes=[("Images", "*.jpg *.jpeg *.png")])
+    for path in paths:
+        img = Image.open(path).convert("RGB")
+        name = os.path.basename(path)
+        items.append({"name": name, "input": img, "output": overlay(img, predict(img))})
+        listbox.insert(tk.END, name)
     if paths:
-        start(paths)
-        
+        listbox.selection_clear(0, tk.END)
+        listbox.selection_set(tk.END)
+        refresh()
 
 
 def remove_selected():
