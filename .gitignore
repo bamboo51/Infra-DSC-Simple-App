@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual env / tools
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# PyInstaller output (rebuild with: pyinstaller app.spec)
+build/
+dist/
+# keep app.spec: it is your build config, not generated junk
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Model weights: uncomment if you don't want them in git
+weights/
