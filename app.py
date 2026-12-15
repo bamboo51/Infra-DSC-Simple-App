@@ -53,8 +53,13 @@ class App:
             command=self.render,
             takefocus=0,
         ).pack(side=tk.LEFT, padx=12)
-        tk.Checkbutton(bar, text="Show road (R)", variable=self.show_road,
-                       command=self.render, takefocus=0).pack(side=tk.LEFT)
+        tk.Checkbutton(
+            bar,
+            text="Show road (R)",
+            variable=self.show_road,
+            command=self.render,
+            takefocus=0,
+        ).pack(side=tk.LEFT)
         tk.Scale(
             bar,
             label="Opacity",
@@ -71,7 +76,9 @@ class App:
         legend = tk.Frame(bar)
         legend.pack(side=tk.RIGHT)
         for name, (red, green, blue) in self.pipeline.detector.classes.values():
-            tk.Label(legend, bg=f"#{red:02x}{green:02x}{blue:02x}", width=2).pack(side=tk.LEFT, padx=(8, 2))
+            tk.Label(legend, bg=f"#{red:02x}{green:02x}{blue:02x}", width=2).pack(
+                side=tk.LEFT, padx=(8, 2)
+            )
             tk.Label(legend, text=name).pack(side=tk.LEFT)
 
         status_bar = tk.Frame(r, relief=tk.SUNKEN, bd=1)
@@ -98,7 +105,10 @@ class App:
         self.root.bind("<Control-s>", self.save_selected)
         self.root.bind("<Delete>", self.remove_selected)
         self.root.bind("<space>", self.toggle_view)
-        self.root.bind("<r>", lambda e: (self.show_road.set(not self.show_road.get()), self.render()))
+        self.root.bind(
+            "<r>",
+            lambda e: (self.show_road.set(not self.show_road.get()), self.render()),
+        )
 
     # ======================== Processing ========================
     def open_images(self, event=None):
@@ -212,7 +222,9 @@ class App:
         _, result = item
         size = (max(self.view.winfo_width(), 1), max(self.view.winfo_height(), 1))
         if self.show_result.get():
-            img = result.render(self.alpha.get(), max_size=size, show_road=self.show_road.get())
+            img = result.render(
+                self.alpha.get(), max_size=size, show_road=self.show_road.get()
+            )
         else:
             img = result.image.copy()
             img.thumbnail(size)
