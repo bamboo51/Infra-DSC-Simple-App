@@ -128,7 +128,7 @@ class App:
     def _worker(self, paths):
         for n, path in enumerate(paths, 1):
             name = os.path.basename(path)
-            self.jobs.put(("Status", f"Processing {name} ({n}/{len(paths)})..."))
+            self.jobs.put(("status", f"Processing {name} ({n}/{len(paths)})..."))
             try:
                 img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
                 result = self.pipeline(img)
