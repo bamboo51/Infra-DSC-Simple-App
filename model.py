@@ -88,6 +88,7 @@ class Result:
     def render(self, alpha=0.5, max_size=None, show_road=False):
         def _fit(mask, size):
             return np.array(Image.fromarray(mask).resize(size, Image.NEAREST))
+
         img, damage, road = self.image, self.damage, self.road
         if max_size:  # draw at display size: much faster while dragging the slider
             img = img.copy()
@@ -103,6 +104,7 @@ class Result:
             arr[~road] //= 3  # dim non-road to a third, so the road region stands out
             out = Image.fromarray(arr)
         return out
+
 
 class RoadDamagePipeline:
     def __init__(self, detector, road=None):
