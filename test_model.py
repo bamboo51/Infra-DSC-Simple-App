@@ -23,4 +23,7 @@ assert r.stats == {"Crack": 25.0, "Pothole": 25.0}  # 1 of 4 road pixels each
 assert (
     RoadDamagePipeline(Fake(damage, classes))(img).stats["Crack"] == 37.5
 )  # no road model
+assert (
+    np.array(r.mask_image()) == np.array([0, 128, 255])[r.damage]
+).all()  # ids -> gray levels
 print("ok")
