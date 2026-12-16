@@ -85,6 +85,11 @@ class Result:
     def has_damage(self):
         return any(v > 0.1 for v in self.stats.values())
 
+    def mask_image(self):
+        """Grayscale mask: background 0, classes spread up to 255 (2 classes -> 0:background, 128:crack, 255:pothole)"""
+        levels = np.linspace(0, 255, max(self.classes) + 1).round().astype(np.uint8)
+        return Image.fromarray(levels[self.damage])
+
     def render(self, alpha=0.5, max_size=None, show_road=False):
         def _fit(mask, size):
             return np.array(Image.fromarray(mask).resize(size, Image.NEAREST))

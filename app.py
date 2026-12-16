@@ -205,8 +205,10 @@ class App:
         self.status.config(text=f"Saved {len(self.items)} result(s) to {folder}")
 
     def _save(self, result, path):
+        stem = os.path.splitext(path)[0]
         try:
             result.render(self.alpha.get()).save(path)
+            result.mask_image().save(f"{stem}_mask.png")
             return True
         except OSError as e:
             messagebox.showerror("Save failed", str(e))
